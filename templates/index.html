@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Покедекс - Нейросеть</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; max-width: 800px; }
+        .block { background: #f4f4f4; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
+        input[type="submit"] { background: #ffcc00; border: none; padding: 5px 15px; cursor: pointer; border-radius: 4px;}
+    </style>
+</head>
+<body>
+    <h1>Умный поиск Покемонов</h1>
+
+    <div class="block">
+        <h3>1. Умный поиск (тип, характеристики или "слабые")</h3>
+        <form action="/search" method="post">
+            <input type="text" name="query" placeholder="Например: сильный огонь" size="40" required>
+            <input type="submit" value="Найти Топ-5">
+        </form>
+    </div>
+
+    <div class="block">
+        <h3>2. Поиск по имени</h3>
+        <form action="/search_name" method="post">
+            <input type="text" name="name" placeholder="Например: pikachu" required>
+            <input type="submit" value="Найти">
+        </form>
+    </div>
+
+    <div class="block">
+        <h3>3. Поиск по диапазону характеристик</h3>
+        <form action="/search_range" method="post">
+            <select name="stat">
+                <option value="attack">Атака</option>
+                <option value="speed">Скорость</option>
+                <option value="hp">Здоровье (HP)</option>
+            </select>
+            От: <input type="number" name="min_val" value="50" style="width: 60px;">
+            До: <input type="number" name="max_val" value="150" style="width: 60px;">
+            <input type="submit" value="Искать">
+        </form>
+    </div>
+
+    <div class="block">
+        <h3>4. Оставить отзыв</h3>
+        <form action="/add_review" method="post">
+            Имя покемона: <input type="text" name="pokemon_name" required><br><br>
+            Отзыв: <input type="text" name="review_text" size="40" required>
+            <input type="submit" value="Добавить">
+        </form>
+    </div>
+
+    <div class="block">
+        <h3>5. Выгрузка статистики</h3>
+        <a href="/stats"><button>Посмотреть статистику и отзывы</button></a>
+    </div>
+
+    <hr>
+    <h2>Результаты запроса:</h2>
+    <div>{{ results | safe }}</div>
+</body>
+</html>
